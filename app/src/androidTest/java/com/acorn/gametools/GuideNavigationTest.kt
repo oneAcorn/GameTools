@@ -24,6 +24,8 @@ class GuideNavigationTest {
         see("调低 · 减弱")
         screen.activityRule.scenario.recreate()
         see("Traction Control")
+        choose("备选 5")
+        see("Susp Comp Rear")
 
         screen.onNodeWithText("‹  返回症状").performClick()
         choose("车轮没打滑，出弯却提速慢")

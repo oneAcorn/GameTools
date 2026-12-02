@@ -182,8 +182,8 @@ private fun AdviceScreen(dimension: Dimension, symptom: Symptom) {
     val slider = trial.slider
     Banner(symptom.title, "${dimension.title}  /  公路竞速")
     Info("先确认现象", symptom.check)
-    SectionTitle("按顺序试调")
-    Text("先记原值。每次只动一格，已到端点或车上没有这一项就跳过。", style = MaterialTheme.typography.bodyMedium)
+    SectionTitle("可试的参数（${symptom.trials.size} 项）")
+    Text("按症状选择一项，记下原值，每次只调一格。已到端点或车上没有这一项就跳过。", style = MaterialTheme.typography.bodyMedium)
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         symptom.trials.forEachIndexed { index, item ->
             val active = index == selected
@@ -222,7 +222,10 @@ private fun AdviceScreen(dimension: Dimension, symptom: Symptom) {
     }
     SectionTitle("回到同一路段验证")
     Text(symptom.test, style = MaterialTheme.typography.bodyLarge)
-    Text("效果可重复、副作用可接受，就保留这一格。没有改善或更难控制，先恢复原值再试备选；都试过后，重新核对症状。",
+    Text(if (symptom.trials.size > 1)
+        "同一路段重复试跑仍有改善，就保留这一格。如果更慢或更难控制，先恢复原值，再试符合症状的备选参数。"
+    else
+        "同一路段重复试跑仍有改善，就保留这一格。如果效果变差，恢复原值，再核对症状。",
         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 

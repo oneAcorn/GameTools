@@ -26,6 +26,17 @@ class TuningGuideTest {
         assertEquals(Direction.DOWN, bogged.direction)
     }
 
+    @Test fun spinningExitOffersGearingChassisAndAwdAlternativesAfterTractionControl() {
+        val trials = guide.single { it.title == "加速能力" }.symptoms
+            .single { it.title == "一给油车尾就滑，出弯提不起速" }.trials
+        assertEquals(listOf(Slider.REAR_GRIP, Slider.TCS), trials.take(2).map { it.slider })
+        val alternatives = trials.drop(2).associate { it.slider to it.direction }
+        assertEquals(Direction.UP, alternatives[Slider.GEAR])
+        assertEquals(Direction.DOWN, alternatives[Slider.REAR_ARB])
+        assertEquals(Direction.UP, alternatives[Slider.DIFF])
+        assertEquals(Direction.DOWN, alternatives[Slider.REAR_COMP])
+    }
+
     @Test fun eachSelectableDiagnosisHasDistinctRankedTrialsAndTestCriteria() {
         assertEquals(8, guide.map { it.title }.distinct().size)
         for (dimension in guide) {
